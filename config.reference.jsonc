@@ -1,0 +1,74 @@
+// ===========================================================================
+// СПРАВОЧНАЯ СХЕМА КОНФИГА GhostWire (восстановлена из библиотеки)
+// ===========================================================================
+//
+// ВНИМАНИЕ: это НЕ рабочий конфиг и его НЕЛЬЗЯ подавать в ghostwire-cli как есть.
+//   1) Здесь нет реальных адресов upstream-серверов (datacenters/ip_detection) —
+//      без них прокси не к чему подключаться.
+//   2) JSON не поддерживает комментарии — здесь они для пояснения.
+//
+// КАК ПОЛУЧИТЬ РАБОЧИЙ КОНФИГ: вытащите его из своей установленной GhostWire
+// Desktop инструментом tools/ghostwire-config-dump.so (см. README.md, раздел 2).
+// Затем в полученном config.json поменяйте ТОЛЬКО ОДНО поле:
+//      "bind_address": "127.0.0.1:1080"  ->  "bind_address": "0.0.0.0:1080"
+//
+// Ниже — полная структура верхнего уровня (8 секций), чтобы понимать, что есть что.
+// ---------------------------------------------------------------------------
+{
+  // --- ЕДИНСТВЕННОЕ, что нужно менять для доступа удалённых устройств --------
+  "server": {
+    "bind_address": "0.0.0.0:1080",   // 0.0.0.0 = слушать на всех интерфейсах
+    "max_connections": 512,           // НЕ "один клиент" — клиентов много
+    "tcp_keepalive_time_secs": 60,
+    "tcp_keepalive_interval_secs": 15,
+    "relay_poll_ms": 50
+  },
+
+  // --- Реальные upstream-эндпоинты. БЕРУТСЯ ИЗ ВАШЕГО РАБОЧЕГО КОНФИГА --------
+  "datacenters": {
+    "dc_list": [
+      {
+        "dc_id": 0,
+        "is_test": false,
+        "endpoints": [
+          { "ip": "<из вашего конфига>", "sni": "<из вашего конфига>", "is_primary": true }
+        ],
+        "websocket": {
+          "media_hostname": "<из вашего конфига>"
+          // + прочие поля WebSocketEndpointConfig
+        }
+      }
+      // ... остальные датацентры
+    ]
+  },
+  "ip_detection": {
+    "telegram_ip_ranges": [ /* CIDR-диапазоны Telegram — из вашего конфига */ ],
+    "dc_ip_mapping":      { /* IP -> dc_id — из вашего конфига */ }
+  },
+
+  // --- Эти секции защищены/имеют дефолты внутри либы. Обычно из вашего конфига -
+  "mtproto": {
+    "protocol_ids": { "intermediate": "...", "padded": "..." },
+    "key_offset": 8, "key_length": 32, "iv_offset": 40, "iv_length": 16,
+    "tail_offset": 56, "tail_length": 8
+  },
+  "buffers": { "relay_buffer_size": 65536 },
+  "logging": {
+    "default_level": "info",
+    "ansi_colors": false,
+    "coalesce_connect_failure_secs": 30,
+    "coalesce_recovery_probe_secs": 30,
+    "coalesce_offline_reject_secs": 30,
+    "coalesce_cdn_reject_secs": 30
+  },
+
+  // Анти-DPI: ip_rotation, tls_obfuscation, fingerprint_profiles, timing_jitter,
+  // upstream_recovery. Параметры защищены хэшем внутри либы — менять не нужно.
+  "anti_dpi": {
+    "ip_rotation":       { "enabled": true /* ... */ },
+    "tls_obfuscation":   { "grease_enabled": true /* ... */ },
+    "fingerprint_profiles": [ /* ... */ ],
+    "timing_jitter":     { /* ... */ },
+    "upstream_recovery": { /* ... */ }
+  }
+}

@@ -1,0 +1,1095 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GhostWire Configuration",
+  "description": "Config-driven anti-DPI Telegram proxy. Telegram traffic is routed through provider-facing WebSocket tunneling. https://core.telegram.org/mtproto/transports#websocket",
+  "datacenters": {
+    "dc_list": [
+      {
+        "dc_id": 1,
+        "websocket": {
+          "hostname": "zws1.web.telegram.org",
+          "media_hostname": "zws1-1.web.telegram.org",
+          "path": "/apiws",
+          "port": 443,
+          "protocol": "wss"
+        },
+        "endpoints": [
+          {
+            "ip": "149.154.175.50",
+            "port": 443,
+            "is_primary": true,
+            "sni": "zws1.web.telegram.org"
+          },
+          {
+            "ip": "149.154.175.205",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws1.web.telegram.org"
+          },
+          {
+            "ip": "149.154.175.53",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws1.web.telegram.org"
+          }
+        ]
+      },
+      {
+        "dc_id": 2,
+        "websocket": {
+          "hostname": "zws2.web.telegram.org",
+          "media_hostname": "zws2-1.web.telegram.org",
+          "path": "/apiws",
+          "port": 443,
+          "protocol": "wss"
+        },
+        "endpoints": [
+          {
+            "ip": "149.154.167.220",
+            "port": 443,
+            "is_primary": true,
+            "sni": "zws2.web.telegram.org",
+            "is_media": false
+          },
+          {
+            "ip": "149.154.167.51",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws2.web.telegram.org",
+            "is_media": false
+          },
+          {
+            "ip": "149.154.167.50",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws2.web.telegram.org",
+            "is_media": false
+          },
+          {
+            "ip": "149.154.167.41",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws2.web.telegram.org",
+            "is_media": false
+          },
+          {
+            "ip": "149.154.167.5",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws2.web.telegram.org",
+            "is_media": false
+          },
+          {
+            "ip": "149.154.167.222",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws2.web.telegram.org",
+            "is_media": true
+          },
+          {
+            "ip": "149.154.167.223",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws2.web.telegram.org",
+            "is_media": true
+          },
+          {
+            "ip": "149.154.167.221",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws2.web.telegram.org",
+            "is_media": true
+          },
+          {
+            "ip": "149.154.162.123",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws2.web.telegram.org",
+            "is_media": true
+          },
+          {
+            "ip": "91.105.192.100",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws2.web.telegram.org",
+            "is_media": true
+          },
+          {
+            "ip": "91.105.192.101",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws2.web.telegram.org",
+            "is_media": true
+          }
+        ]
+      },
+      {
+        "dc_id": 3,
+        "note": "DC3 users migrated to DC1 in 2020.",
+        "websocket": {
+          "hostname": "zws3.web.telegram.org",
+          "media_hostname": "zws3-1.web.telegram.org",
+          "path": "/apiws",
+          "port": 443,
+          "protocol": "wss"
+        },
+        "endpoints": [
+          {
+            "ip": "149.154.175.100",
+            "port": 443,
+            "is_primary": true,
+            "sni": "zws3.web.telegram.org"
+          }
+        ]
+      },
+      {
+        "dc_id": 4,
+        "websocket": {
+          "hostname": "zws4.web.telegram.org",
+          "media_hostname": "zws4-1.web.telegram.org",
+          "path": "/apiws",
+          "port": 443,
+          "protocol": "wss"
+        },
+        "endpoints": [
+          {
+            "ip": "149.154.167.220",
+            "port": 443,
+            "is_primary": true,
+            "sni": "zws4.web.telegram.org"
+          },
+          {
+            "ip": "149.154.167.91",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws4.web.telegram.org"
+          },
+          {
+            "ip": "149.154.167.92",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws4.web.telegram.org"
+          },
+          {
+            "ip": "149.154.167.93",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws4.web.telegram.org"
+          }
+        ]
+      },
+      {
+        "dc_id": 5,
+        "websocket": {
+          "hostname": "zws5.web.telegram.org",
+          "media_hostname": "zws5-1.web.telegram.org",
+          "path": "/apiws",
+          "port": 443,
+          "protocol": "wss"
+        },
+        "endpoints": [
+          {
+            "ip": "91.108.56.130",
+            "port": 443,
+            "is_primary": true,
+            "sni": "zws5.web.telegram.org"
+          },
+          {
+            "ip": "91.108.56.139",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws5.web.telegram.org"
+          },
+          {
+            "ip": "91.108.56.165",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws5.web.telegram.org"
+          },
+          {
+            "ip": "149.154.171.5",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws5.web.telegram.org"
+          },
+          {
+            "ip": "91.108.56.131",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws5.web.telegram.org"
+          }
+        ]
+      },
+      {
+        "dc_id": 101,
+        "note": "Test server for DC1. DC ID in init packet = 10001 (1 + 10000).",
+        "is_test": true,
+        "production_dc_id": 1,
+        "websocket": {
+          "hostname": "zws1.web.telegram.org",
+          "media_hostname": "zws1-1.web.telegram.org",
+          "path": "/apiws",
+          "port": 443,
+          "protocol": "wss"
+        },
+        "endpoints": [
+          {
+            "ip": "149.154.175.10",
+            "port": 443,
+            "is_primary": true,
+            "sni": "zws1.web.telegram.org"
+          }
+        ]
+      },
+      {
+        "dc_id": 102,
+        "note": "Test server for DC2. DC ID in init packet = 10002 (2 + 10000).",
+        "is_test": true,
+        "production_dc_id": 2,
+        "websocket": {
+          "hostname": "zws2.web.telegram.org",
+          "media_hostname": "zws2-1.web.telegram.org",
+          "path": "/apiws",
+          "port": 443,
+          "protocol": "wss"
+        },
+        "endpoints": [
+          {
+            "ip": "149.154.167.40",
+            "port": 443,
+            "is_primary": true,
+            "sni": "zws2.web.telegram.org"
+          }
+        ]
+      },
+      {
+        "dc_id": 103,
+        "note": "Test server for DC3. DC ID in init packet = 10003 (3 + 10000). DC3 is aliased to DC1.",
+        "is_test": true,
+        "production_dc_id": 3,
+        "websocket": {
+          "hostname": "zws3.web.telegram.org",
+          "media_hostname": "zws3-1.web.telegram.org",
+          "path": "/apiws",
+          "port": 443,
+          "protocol": "wss"
+        },
+        "endpoints": [
+          {
+            "ip": "149.154.175.117",
+            "port": 443,
+            "is_primary": true,
+            "sni": "zws3.web.telegram.org"
+          }
+        ]
+      },
+      {
+        "dc_id": 203,
+        "note": "Special DC for media/file traffic. Uses same WSS endpoint as DC2.",
+        "websocket": {
+          "hostname": "zws2.web.telegram.org",
+          "media_hostname": "zws2-1.web.telegram.org",
+          "path": "/apiws",
+          "port": 443,
+          "protocol": "wss"
+        },
+        "endpoints": [
+          {
+            "ip": "149.154.167.220",
+            "port": 443,
+            "is_primary": true,
+            "sni": "zws2.web.telegram.org"
+          },
+          {
+            "ip": "91.105.192.100",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws2.web.telegram.org"
+          },
+          {
+            "ip": "91.105.192.101",
+            "port": 443,
+            "is_primary": false,
+            "sni": "zws2.web.telegram.org"
+          }
+        ]
+      }
+    ]
+  },
+  "ip_detection": {
+    "telegram_ip_ranges": [
+      {
+        "cidr": "149.154.160.0/20"
+      },
+      {
+        "cidr": "91.108.0.0/16"
+      },
+      {
+        "cidr": "91.105.128.0/20"
+      },
+      {
+        "cidr": "91.105.192.0/23"
+      },
+      {
+        "cidr": "185.76.151.0/24"
+      }
+    ],
+    "dc_ip_mapping": {
+      "149.154": {
+        "160-163": 1,
+        "164-167": 2,
+        "168-171": 3,
+        "172-174": 4,
+        "175": 1
+      },
+      "91.108": {
+        "56-59": 5,
+        "8-11": 3,
+        "12-15": 4
+      },
+      "91.105": 2,
+      "185.76": 2
+    }
+  },
+  "timeouts": {
+    "ws_connect_secs": 6,
+    "ws_read_secs": 180,
+    "ws_write_secs": 15,
+    "socks5_handshake_secs": 10,
+    "socks5_session_secs": 1200,
+    "init_packet_read_secs": 60,
+    "http_request_read_secs": 15
+  },
+  "server": {
+    "port": 1080,
+    "bind_address": "0.0.0.0",
+    "max_connections": 1000,
+    "poll_interval_ms": 200,
+    "tcp_keepalive_time_secs": 30,
+    "tcp_keepalive_interval_secs": 10,
+    "relay_poll_ms": 500
+  },
+  "buffers": {
+    "relay_buffer_size": 32768
+  },
+  "anti_dpi": {
+    "ip_rotation": {
+      "enabled": true,
+      "base_cooldown_secs": 15,
+      "max_cooldown_secs": 120,
+      "failure_threshold": 5,
+      "max_attempts": 4,
+      "retry_delay_ms": 200,
+      "retry_jitter_ms": 300,
+      "health_min": 0.2,
+      "health_gain": 0.1,
+      "penalty_tcp_timeout": 0.4,
+      "penalty_tcp_refused": 0.3,
+      "penalty_handshake": 0.25,
+      "penalty_init_send": 0.2,
+      "health_recovery_rate": 0.05,
+      "health_recovery_interval_secs": 30,
+      "error_rate_window_secs": 30,
+      "error_rate_max_per_window": 5,
+      "error_rate_block_secs": 60
+    },
+    "tls_obfuscation": {
+      "enabled": true,
+      "grease_enabled": true,
+      "grease_probability": 30,
+      "cipher_suites": [
+        "TLS_AES_128_GCM_SHA256",
+        "TLS_AES_256_GCM_SHA384",
+        "TLS_CHACHA20_POLY1305_SHA256",
+        "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+        "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+        "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+        "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+        "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+        "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+      ],
+      "accept_invalid_certs": false
+    },
+    "fingerprint_profiles": {
+      "enabled": true,
+      "profiles": [
+        {
+          "name": "chrome_windows_147",
+          "weight": 36,
+          "tls": {
+            "grease_probability": 35,
+            "cipher_suites": [
+              "TLS_AES_128_GCM_SHA256",
+              "TLS_CHACHA20_POLY1305_SHA256",
+              "TLS_AES_256_GCM_SHA384",
+              "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+              "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+              "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+              "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+              "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+            ]
+          },
+          "http": {
+            "headers": [
+              {
+                "name": "Origin",
+                "value": "https://web.telegram.org"
+              },
+              {
+                "name": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+              },
+              {
+                "name": "Accept-Language",
+                "value": "en-US,en;q=0.9"
+              },
+              {
+                "name": "Accept-Encoding",
+                "value": "gzip, deflate, br, zstd"
+              },
+              {
+                "name": "Sec-Ch-Ua",
+                "value": "\"Not A(Brand\";v=\"24\", \"Chromium\";v=\"147\", \"Google Chrome\";v=\"147\""
+              },
+              {
+                "name": "Sec-Ch-Ua-Mobile",
+                "value": "?0"
+              },
+              {
+                "name": "Sec-Ch-Ua-Platform",
+                "value": "\"Windows\""
+              },
+              {
+                "name": "Sec-Fetch-Dest",
+                "value": "empty"
+              },
+              {
+                "name": "Sec-Fetch-Mode",
+                "value": "websocket"
+              },
+              {
+                "name": "Sec-Fetch-Site",
+                "value": "same-site"
+              },
+              {
+                "name": "Pragma",
+                "value": "no-cache"
+              },
+              {
+                "name": "Cache-Control",
+                "value": "no-cache"
+              }
+            ]
+          }
+        },
+        {
+          "name": "edge_windows_147",
+          "weight": 24,
+          "tls": {
+            "grease_probability": 25,
+            "cipher_suites": [
+              "TLS_AES_128_GCM_SHA256",
+              "TLS_CHACHA20_POLY1305_SHA256",
+              "TLS_AES_256_GCM_SHA384",
+              "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+              "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+              "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+              "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+              "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+            ]
+          },
+          "http": {
+            "headers": [
+              {
+                "name": "Origin",
+                "value": "https://web.telegram.org"
+              },
+              {
+                "name": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0"
+              },
+              {
+                "name": "Accept-Language",
+                "value": "en-US,en;q=0.9"
+              },
+              {
+                "name": "Accept-Encoding",
+                "value": "gzip, deflate, br, zstd"
+              },
+              {
+                "name": "Sec-Ch-Ua",
+                "value": "\"Not A(Brand\";v=\"24\", \"Chromium\";v=\"147\", \"Microsoft Edge\";v=\"147\""
+              },
+              {
+                "name": "Sec-Ch-Ua-Mobile",
+                "value": "?0"
+              },
+              {
+                "name": "Sec-Ch-Ua-Platform",
+                "value": "\"Windows\""
+              },
+              {
+                "name": "Sec-Fetch-Dest",
+                "value": "empty"
+              },
+              {
+                "name": "Sec-Fetch-Mode",
+                "value": "websocket"
+              },
+              {
+                "name": "Sec-Fetch-Site",
+                "value": "same-site"
+              },
+              {
+                "name": "Pragma",
+                "value": "no-cache"
+              },
+              {
+                "name": "Cache-Control",
+                "value": "no-cache"
+              }
+            ]
+          }
+        },
+        {
+          "name": "firefox_windows_150",
+          "weight": 22,
+          "tls": {
+            "grease_enabled": false,
+            "grease_probability": 0,
+            "cipher_suites": [
+              "TLS_AES_128_GCM_SHA256",
+              "TLS_AES_256_GCM_SHA384",
+              "TLS_CHACHA20_POLY1305_SHA256",
+              "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+              "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+              "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+              "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+              "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+            ]
+          },
+          "http": {
+            "headers": [
+              {
+                "name": "Origin",
+                "value": "https://web.telegram.org"
+              },
+              {
+                "name": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:150.0) Gecko/20100101 Firefox/150.0"
+              },
+              {
+                "name": "Accept-Language",
+                "value": "en-US,en;q=0.5"
+              },
+              {
+                "name": "Accept-Encoding",
+                "value": "gzip, deflate, br, zstd"
+              },
+              {
+                "name": "Pragma",
+                "value": "no-cache"
+              },
+              {
+                "name": "Cache-Control",
+                "value": "no-cache"
+              },
+              {
+                "name": "Sec-Fetch-Dest",
+                "value": "empty"
+              },
+              {
+                "name": "Sec-Fetch-Mode",
+                "value": "websocket"
+              },
+              {
+                "name": "Sec-Fetch-Site",
+                "value": "same-site"
+              }
+            ]
+          }
+        },
+        {
+          "name": "chrome_macos_147",
+          "weight": 14,
+          "tls": {
+            "grease_probability": 20,
+            "cipher_suites": [
+              "TLS_AES_128_GCM_SHA256",
+              "TLS_CHACHA20_POLY1305_SHA256",
+              "TLS_AES_256_GCM_SHA384",
+              "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+              "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+              "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+              "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+              "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+            ]
+          },
+          "http": {
+            "headers": [
+              {
+                "name": "Origin",
+                "value": "https://web.telegram.org"
+              },
+              {
+                "name": "User-Agent",
+                "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+              },
+              {
+                "name": "Accept-Language",
+                "value": "en-US,en;q=0.9"
+              },
+              {
+                "name": "Accept-Encoding",
+                "value": "gzip, deflate, br, zstd"
+              },
+              {
+                "name": "Sec-Ch-Ua",
+                "value": "\"Not A(Brand\";v=\"24\", \"Chromium\";v=\"147\", \"Google Chrome\";v=\"147\""
+              },
+              {
+                "name": "Sec-Ch-Ua-Mobile",
+                "value": "?0"
+              },
+              {
+                "name": "Sec-Ch-Ua-Platform",
+                "value": "\"macOS\""
+              },
+              {
+                "name": "Sec-Fetch-Dest",
+                "value": "empty"
+              },
+              {
+                "name": "Sec-Fetch-Mode",
+                "value": "websocket"
+              },
+              {
+                "name": "Sec-Fetch-Site",
+                "value": "same-site"
+              },
+              {
+                "name": "Pragma",
+                "value": "no-cache"
+              },
+              {
+                "name": "Cache-Control",
+                "value": "no-cache"
+              }
+            ]
+          }
+        },
+        {
+          "name": "safari_macos_26_0",
+          "weight": 10,
+          "tls": {
+            "grease_enabled": false,
+            "grease_probability": 0,
+            "cipher_suites": [
+              "TLS_AES_128_GCM_SHA256",
+              "TLS_AES_256_GCM_SHA384",
+              "TLS_CHACHA20_POLY1305_SHA256",
+              "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+              "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+              "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+              "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+            ]
+          },
+          "http": {
+            "headers": [
+              {
+                "name": "Origin",
+                "value": "https://web.telegram.org"
+              },
+              {
+                "name": "User-Agent",
+                "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15"
+              },
+              {
+                "name": "Accept-Language",
+                "value": "en-US,en;q=0.9"
+              },
+              {
+                "name": "Accept-Encoding",
+                "value": "gzip, deflate, br"
+              },
+              {
+                "name": "Sec-Fetch-Dest",
+                "value": "empty"
+              },
+              {
+                "name": "Sec-Fetch-Mode",
+                "value": "websocket"
+              },
+              {
+                "name": "Sec-Fetch-Site",
+                "value": "same-site"
+              },
+              {
+                "name": "Pragma",
+                "value": "no-cache"
+              },
+              {
+                "name": "Cache-Control",
+                "value": "no-cache"
+              }
+            ]
+          }
+        },
+        {
+          "name": "chrome_linux_147",
+          "weight": 8,
+          "tls": {
+            "grease_probability": 15,
+            "cipher_suites": [
+              "TLS_AES_128_GCM_SHA256",
+              "TLS_CHACHA20_POLY1305_SHA256",
+              "TLS_AES_256_GCM_SHA384",
+              "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+              "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+              "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+              "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+              "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+            ]
+          },
+          "http": {
+            "headers": [
+              {
+                "name": "Origin",
+                "value": "https://web.telegram.org"
+              },
+              {
+                "name": "User-Agent",
+                "value": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+              },
+              {
+                "name": "Accept-Language",
+                "value": "en-US,en;q=0.9"
+              },
+              {
+                "name": "Accept-Encoding",
+                "value": "gzip, deflate, br, zstd"
+              },
+              {
+                "name": "Sec-Ch-Ua",
+                "value": "\"Not A(Brand\";v=\"24\", \"Chromium\";v=\"147\", \"Google Chrome\";v=\"147\""
+              },
+              {
+                "name": "Sec-Ch-Ua-Mobile",
+                "value": "?0"
+              },
+              {
+                "name": "Sec-Ch-Ua-Platform",
+                "value": "\"Linux\""
+              },
+              {
+                "name": "Sec-Fetch-Dest",
+                "value": "empty"
+              },
+              {
+                "name": "Sec-Fetch-Mode",
+                "value": "websocket"
+              },
+              {
+                "name": "Sec-Fetch-Site",
+                "value": "same-site"
+              },
+              {
+                "name": "Pragma",
+                "value": "no-cache"
+              },
+              {
+                "name": "Cache-Control",
+                "value": "no-cache"
+              }
+            ]
+          }
+        },
+        {
+          "name": "firefox_linux_150",
+          "weight": 6,
+          "tls": {
+            "grease_enabled": false,
+            "grease_probability": 0,
+            "cipher_suites": [
+              "TLS_AES_128_GCM_SHA256",
+              "TLS_AES_256_GCM_SHA384",
+              "TLS_CHACHA20_POLY1305_SHA256",
+              "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+              "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+              "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+              "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+              "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+            ]
+          },
+          "http": {
+            "headers": [
+              {
+                "name": "Origin",
+                "value": "https://web.telegram.org"
+              },
+              {
+                "name": "User-Agent",
+                "value": "Mozilla/5.0 (X11; Linux x86_64; rv:150.0) Gecko/20100101 Firefox/150.0"
+              },
+              {
+                "name": "Accept-Language",
+                "value": "en-US,en;q=0.5"
+              },
+              {
+                "name": "Accept-Encoding",
+                "value": "gzip, deflate, br, zstd"
+              },
+              {
+                "name": "Pragma",
+                "value": "no-cache"
+              },
+              {
+                "name": "Cache-Control",
+                "value": "no-cache"
+              },
+              {
+                "name": "Sec-Fetch-Dest",
+                "value": "empty"
+              },
+              {
+                "name": "Sec-Fetch-Mode",
+                "value": "websocket"
+              },
+              {
+                "name": "Sec-Fetch-Site",
+                "value": "same-site"
+              }
+            ]
+          }
+        },
+        {
+          "name": "chrome_android_147",
+          "weight": 18,
+          "tls": {
+            "grease_probability": 20,
+            "cipher_suites": [
+              "TLS_AES_128_GCM_SHA256",
+              "TLS_CHACHA20_POLY1305_SHA256",
+              "TLS_AES_256_GCM_SHA384",
+              "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+              "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+              "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+              "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+              "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+            ]
+          },
+          "http": {
+            "headers": [
+              {
+                "name": "Origin",
+                "value": "https://web.telegram.org"
+              },
+              {
+                "name": "User-Agent",
+                "value": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Mobile Safari/537.36"
+              },
+              {
+                "name": "Accept-Language",
+                "value": "en-US,en;q=0.9"
+              },
+              {
+                "name": "Accept-Encoding",
+                "value": "gzip, deflate, br, zstd"
+              },
+              {
+                "name": "Sec-Ch-Ua",
+                "value": "\"Not A(Brand\";v=\"24\", \"Chromium\";v=\"147\", \"Google Chrome\";v=\"147\""
+              },
+              {
+                "name": "Sec-Ch-Ua-Mobile",
+                "value": "?1"
+              },
+              {
+                "name": "Sec-Ch-Ua-Platform",
+                "value": "\"Android\""
+              },
+              {
+                "name": "Sec-Fetch-Dest",
+                "value": "empty"
+              },
+              {
+                "name": "Sec-Fetch-Mode",
+                "value": "websocket"
+              },
+              {
+                "name": "Sec-Fetch-Site",
+                "value": "same-site"
+              },
+              {
+                "name": "Pragma",
+                "value": "no-cache"
+              },
+              {
+                "name": "Cache-Control",
+                "value": "no-cache"
+              }
+            ]
+          }
+        },
+        {
+          "name": "safari_ios_26_0",
+          "weight": 5,
+          "tls": {
+            "grease_enabled": false,
+            "grease_probability": 0,
+            "cipher_suites": [
+              "TLS_AES_128_GCM_SHA256",
+              "TLS_AES_256_GCM_SHA384",
+              "TLS_CHACHA20_POLY1305_SHA256",
+              "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+              "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+              "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+              "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+              "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+            ]
+          },
+          "http": {
+            "headers": [
+              {
+                "name": "Origin",
+                "value": "https://web.telegram.org"
+              },
+              {
+                "name": "User-Agent",
+                "value": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1"
+              },
+              {
+                "name": "Accept-Language",
+                "value": "en-US,en;q=0.9"
+              },
+              {
+                "name": "Accept-Encoding",
+                "value": "gzip, deflate, br"
+              },
+              {
+                "name": "Sec-Fetch-Dest",
+                "value": "empty"
+              },
+              {
+                "name": "Sec-Fetch-Mode",
+                "value": "websocket"
+              },
+              {
+                "name": "Sec-Fetch-Site",
+                "value": "same-site"
+              },
+              {
+                "name": "Pragma",
+                "value": "no-cache"
+              },
+              {
+                "name": "Cache-Control",
+                "value": "no-cache"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "timing_jitter": {
+      "enabled": true,
+      "min_ms": 1,
+      "max_ms": 12,
+      "startup_frames": 5,
+      "apply_probability_percent": 75
+    },
+    "traffic_morphing": {
+      "enabled": true,
+      "mtproto": {
+        "enabled": true,
+        "bucket_sizes": [
+          197,
+          389,
+          701,
+          1392,
+          2011,
+          4093,
+          6151,
+          8191,
+          12289,
+          16381
+        ],
+        "startup_bytes": 8192,
+        "bulk_trigger_bytes": 262144,
+        "burst_window_ms": 120,
+        "burst_trigger_bytes": 24576,
+        "small_chunk_threshold": 256,
+        "coalesce_window_ms": 10,
+        "split_threshold": 16384,
+        "min_frame_size": 256,
+        "max_frames_per_flush": 10,
+        "tail_merge_threshold": 512,
+        "inter_frame_delay_min_ms": 2,
+        "inter_frame_delay_max_ms": 24,
+        "max_delay_budget_ms": 64
+      },
+      "cdn": {
+        "enabled": true,
+        "bucket_sizes": [
+          251,
+          509,
+          1021,
+          2003,
+          4001,
+          8009
+        ],
+        "startup_bytes": 12288,
+        "bulk_trigger_bytes": 32768,
+        "burst_window_ms": 140,
+        "burst_trigger_bytes": 49152,
+        "small_chunk_threshold": 384,
+        "coalesce_window_ms": 8,
+        "split_threshold": 4096,
+        "min_frame_size": 256,
+        "max_frames_per_flush": 2,
+        "tail_merge_threshold": 512,
+        "inter_frame_delay_min_ms": 1,
+        "inter_frame_delay_max_ms": 6,
+        "max_delay_budget_ms": 12
+      }
+    },
+    "upstream_recovery": {
+      "enabled": true,
+      "failure_threshold": 5,
+      "max_parallel_connects": 32,
+      "probe_initial_delay_ms": 1500,
+      "probe_max_delay_ms": 30000,
+      "probe_backoff_multiplier": 2
+    }
+  },
+  "logging": {
+    "default_level": "DEBUG",
+    "ansi_colors": false,
+    "coalesce_connect_failure_secs": 5,
+    "coalesce_recovery_probe_secs": 10,
+    "coalesce_offline_reject_secs": 5,
+    "coalesce_cdn_reject_secs": 15
+  },
+  "mtproto": {
+    "init_packet_size": 64,
+    "protocol_ids": {
+      "abridged": 4025479151,
+      "intermediate": 4008636142,
+      "padded": 3722304989
+    },
+    "key_offset": 8,
+    "key_length": 32,
+    "iv_offset": 40,
+    "iv_length": 16,
+    "tail_offset": 56,
+    "tail_length": 8
+  }
+}

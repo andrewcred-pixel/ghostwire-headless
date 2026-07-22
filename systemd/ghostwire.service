@@ -1,0 +1,20 @@
+[Unit]
+Description=GhostWire headless anti-DPI SOCKS5 proxy (Telegram)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ghostwire
+Environment=GHOSTWIRE_LIB=/opt/ghostwire/lib/libghostwire.so
+ExecStart=/opt/ghostwire/ghostwire-cli /opt/ghostwire/config.json
+Restart=on-failure
+RestartSec=3
+
+# Базовое усиление безопасности
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

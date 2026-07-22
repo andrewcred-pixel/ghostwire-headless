@@ -1,0 +1,21 @@
+[Unit]
+Description=gost SOCKS5 (password auth) in front of GhostWire
+After=network-online.target ghostwire.service
+Wants=network-online.target
+Requires=ghostwire.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ghostwire/auth
+# --- ЗАМЕНИТЕ логин и пароль (пароль — буквы/цифры, без спецсимволов) ---
+Environment=GW_USER=tguser
+Environment=GW_PASS=CHANGE_ME_please
+Environment=GW_PORT=1081
+Environment=UPSTREAM=127.0.0.1:1080
+ExecStart=/opt/ghostwire/auth/gost -L socks5://${GW_USER}:${GW_PASS}@0.0.0.0:${GW_PORT} -F socks5://${UPSTREAM}
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
